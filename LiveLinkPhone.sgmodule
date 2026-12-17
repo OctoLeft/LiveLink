@@ -1,0 +1,6 @@
+#!name=LiveLink · iPhone 单机版
+#!desc=在小红书内保存实况时优先使用同图高清播放源。点通知可复制视频链接。请暂时关闭同类改写模块。
+[Script]
+LiveLinkPhone = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v1\/note\/(?:imagefeed|live_photo\/save)|v2\/note\/feed)(?:\?|$), requires-body=true, max-size=4194304, script-path=https://raw.githubusercontent.com/OctoLeft/LiveLink/de9f9e7154495c6a694e0cedc048fe056baea454/LiveLinkPhone.js
+[MITM]
+hostname = %APPEND% edith.xiaohongshu.com
