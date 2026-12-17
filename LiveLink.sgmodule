@@ -1,0 +1,6 @@
+#!name=LiveLink iPhone
+#!desc=打开含实况的笔记后点通知复制临时媒体地址。只在需要时启用。
+[Script]
+LiveLinkCapture = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v1\/note\/imagefeed|v2\/note\/feed)(?:\?|$), requires-body=true, max-size=4194304, script-path=https://raw.githubusercontent.com/OctoLeft/LiveLink/main/LiveLink.js
+[MITM]
+hostname = %APPEND% edith.xiaohongshu.com
