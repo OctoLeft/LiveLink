@@ -1,6 +1,6 @@
 #!name=LiveLink · App
 #!desc=点通知打开 LiveLink。只读取实况地址，不改写保存接口。请关闭旧版 LiveLink 模块。
 [Script]
-LiveLinkApp = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v1\/note\/imagefeed|v2\/note\/feed)(?:\?|$), requires-body=true, max-size=4194304, script-path=https://raw.githubusercontent.com/OctoLeft/LiveLink/3918fcb6f6837dc0dc3f474ed869792015012e71/LiveLinkApp.js
+LiveLinkApp = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v1\/note\/imagefeed|v2\/note\/feed)(?:\?|$), requires-body=true, max-size=4194304, script-path=https://raw.githubusercontent.com/OctoLeft/LiveLink/ff39473000dc0849246428330f39cf92b1c01bcd/LiveLinkApp.js
 [MITM]
 hostname = %APPEND% edith.xiaohongshu.com
