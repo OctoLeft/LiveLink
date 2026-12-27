@@ -63,7 +63,16 @@
     });
     const liveCount=items.filter(x=>x.urls.length>0).length;
     if (!liveCount) return;
-    const data=encodeURIComponent(JSON.stringify({id:id.toLowerCase(),time,items}));
+    const words = (value, limit) => typeof value === "string" ? Array.from(value.trim()).slice(0, limit).join("") : "";
+    const manifest = {id:id.toLowerCase(),time,items};
+    const name = words(note.title, 200), text = words(note.desc, 3000), user = words(note.user?.nickname || note.user?.name, 100);
+    const link = [note.share_info?.link, note.shareInfo?.link].find(v => typeof v === "string" && v.length < 1000
+      && /^https?:\/\/(?:[a-z0-9-]+\.)*(?:xiaohongshu\.com|xhslink\.com|xhslink\.cn)\/\S+$/i.test(v));
+    if (name) manifest.title = name;
+    if (text) manifest.desc = text;
+    if (user) manifest.user = user;
+    if (link) manifest.link = link;
+    const data=encodeURIComponent(JSON.stringify(manifest));
     const photoCount=items.length-liveCount;
     const title=photoCount ? `${liveCount} 张实况 · ${photoCount} 张照片` : `${liveCount} 张实况`;
     const options=data.length>24000 ? {action:"clipboard",text:"https://www.xiaohongshu.com/discovery/item/"+id.toLowerCase()+"\nLL1:"+data} : {action:"open-url",url:"chipmunk://import#"+data};
