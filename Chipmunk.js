@@ -65,8 +65,8 @@
     if (!liveCount) return;
     const data=encodeURIComponent(JSON.stringify({id:id.toLowerCase(),time,items}));
     const photoCount=items.length-liveCount;
-    const title=photoCount ? `${liveCount} 张实况 · ${photoCount} 张照片` : `${liveCount} 张实况照片`;
-    const options=data.length>24000 ? {action:"clipboard",text:"LL1:"+data} : {action:"open-url",url:"chipmunk://import#"+data};
-    $notification.post("Chipmunk",title,options.action==="clipboard"?"轻点复制，再到 Chipmunk 粘贴":"轻点打开 Chipmunk 并保存",options);
+    const title=photoCount ? `${liveCount} 张实况 · ${photoCount} 张照片` : `${liveCount} 张实况`;
+    const options=data.length>24000 ? {action:"clipboard",text:"https://www.xiaohongshu.com/discovery/item/"+id.toLowerCase()+"\nLL1:"+data} : {action:"open-url",url:"chipmunk://import#"+data};
+    $notification.post("Chipmunk",title,options.action==="clipboard"?"轻点复制，再打开 Chipmunk":"轻点在 Chipmunk 中查看并下载",options);
   } catch {} finally { $done({}); }
 })();
