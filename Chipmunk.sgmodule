@@ -1,0 +1,6 @@
+#!name=小红书实况 · Chipmunk
+#!desc=点通知打开 Chipmunk 并保存。只读取实况地址，不改写保存接口。请关闭旧版 LiveLink 模块。
+[Script]
+ChipmunkXHS = type=http-response, pattern=^https:\/\/edith\.xiaohongshu\.com\/api\/sns\/(?:v1\/note\/imagefeed|v2\/note\/feed)(?:\?|$), requires-body=true, max-size=4194304, script-path=https://raw.githubusercontent.com/OctoLeft/LiveLink/3261030cd16269977c7edb4041a2f3d156456957/Chipmunk.js
+[MITM]
+hostname = %APPEND% edith.xiaohongshu.com
